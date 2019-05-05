@@ -4,7 +4,8 @@ When releasing a new sub-package, make sure to:
 * Make sure `npm audit` is all quiet
 * Run `helmetcheck` (maintainer's note: this tool is currently private)
 * Run `npm test`
-* Update `CHANGELOG.md` and `README.md` any relevant changes
+* Update `README.md` any relevant changes
+* Update `CHANGELOG.md` with any relevant changes; make sure to update the "Unreleased" header
 * Check `npm pack --dry-run`
 * `npm version major/minor/patch`, `git push origin master --tags`
 * Await a green build from Travis
