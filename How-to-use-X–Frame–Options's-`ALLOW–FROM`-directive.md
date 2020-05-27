@@ -3,6 +3,7 @@ The `X-Frame-Options` header has a directive, `ALLOW-FROM`, which is obsolete. I
 If you *need* to set this directive value for some reason, you can create your own small middleware function. Here's what that might look like:
 
 ```js
+// NOTE: `ALLOW-FROM` is not supported in most browsers.
 app.use((req, res, next) => {
   res.setHeader("X-Frame-Options", "ALLOW-FROM https://example.com");
   next();
