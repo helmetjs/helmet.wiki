@@ -1,1 +1,1 @@
-Welcome to the helmet wiki!
+Welcome to the Helmet.js wiki!
