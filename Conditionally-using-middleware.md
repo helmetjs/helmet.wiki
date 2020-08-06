@@ -40,7 +40,7 @@ app.use((req, res, next) => {
   const cspMiddleware = helmet.contentSecurityPolicy({
     directives: {
       // ...
-      scriptSrc: ["'self'", `'nonce-${res.locals.nonce}'`],
+      scriptSrc: ["'self'", `'nonce-${res.locals.cspNonce }'`],
     },
   });
   cspMiddleware(res, res, next);
