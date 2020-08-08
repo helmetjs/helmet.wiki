@@ -20,6 +20,18 @@ Three middlewares were removed from Helmet in version 4:
 
 The `Content-Security-Policy` middleware had the biggest changes.
 
+## There is now a default policy
+
+Helmet 3 disabled CSP by default. Helmet 4 does not, and sets one. If this is causing problems, you can disable the CSP header:
+
+```js
+app.use(helmet({
+  contentSecurityPolicy: false,
+}));
+```
+
+Alternatively, for more security, you can craft a Content Security Policy for your site.
+
 ## Per-request changes like nonces
 
 It's common to want to change your CSP on a per-request basis, often to use nonces. In Helmet 3, you could supply functions as directive values, but this is not supported in Helmet 4.
