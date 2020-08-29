@@ -8,13 +8,24 @@ If you had previously installed `@types/helmet`, they are no longer needed, as T
 
 If you're using Node <10 (such as Node 8), Helmet may not work for you. You should upgrade anyway, because Node 8 [reached end-of-life](https://github.com/nodejs/Release) at the end of 2019.
 
-# What middlewares were removed?
+# Which middlewares were removed?
 
 Three middlewares were removed from Helmet in version 4:
 
 - `helmet.featurePolicy` was removed because the `Feature-Policy` header has been deprecated. If you still need it, use the [`feature-policy` package](https://www.npmjs.com/package/feature-policy), which is still maintained by the Helmet organization.
 - `helmet.hpkp` was removed because the `Public-Key-Pins` header has been deprecated. If you still need it, use the [`hpkp` npm package](https://www.npmjs.com/package/hpkp), which is still maintained by the Helmet organization.
 - `helmet.noCache` was removed because it isn't directly relevant to security. If you still need it, use the [`nocache` npm package](https://www.npmjs.com/package/nocache), which is still maintained by the Helmet organization.
+
+# Which middlewares were added by default?
+
+When you use the top-level Helmet function (i.e., `app.use(helmet())`), Helmet 4 now includes the following middlewares by default:
+
+- `helmet.contentSecurityPolicy` (which sets the `Content-Security-Policy` header; see below)
+- `helmet.expectCt` (which sets the `Expect-CT` header)
+- `helmet.permittedCrossDomainPolicies` (which sets the `X-Permitted-Cross-Domain-Policies` header)
+- `helmet.referrerPolicy` (which sets the `Referrer-Policy` header)
+
+These were present in Helmet 3 but were disabled by default.
 
 # What changed in the `Content-Security-Policy` middleware?
 
