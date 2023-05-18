@@ -43,6 +43,6 @@ app.use((req, res, next) => {
       scriptSrc: ["'self'", `'nonce-${res.locals.cspNonce}'`],
     },
   });
-  cspMiddleware(res, res, next);
+  cspMiddleware(req, res, next);
 });
 ```
